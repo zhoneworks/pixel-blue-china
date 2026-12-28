@@ -7,7 +7,7 @@
 # zero CJK faces -- so Chinese text in com.tencent.WeChat renders as boxes.
 # /run/host/user-fonts (backed by ~/.local/share/fonts) is scanned through a
 # different path and is not affected. Details and reproduction:
-# https://github.com/zhchmmx/pixel-blue-china/issues/6, upstream
+# https://github.com/zhoneworks/pixel-blue-china/issues/6, upstream
 # https://github.com/flatpak/flatpak/issues/6738.
 #
 # Both pieces come from system_files/ and are placed by 00-system-files.sh, so

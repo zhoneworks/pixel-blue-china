@@ -1,14 +1,14 @@
 # pixel-blue-china
 
-This repository builds a custom [bootc](https://github.com/bootc-dev/bootc) image on top of [Pixel Blue](https://github.com/zhchmmx/pixel-blue). It follows the [Universal Blue image template](https://github.com/ublue-os/image-template), which is the recommended way to make customizations to any Universal Blue image.
+This repository builds a custom [bootc](https://github.com/bootc-dev/bootc) image on top of [Pixel Blue](https://github.com/zhoneworks/pixel-blue). It follows the [Universal Blue image template](https://github.com/ublue-os/image-template), which is the recommended way to make customizations to any Universal Blue image.
 
 Currently there are four modifications: the Chinese input method engine (`ibus-rime`, `librime-lua` and `git`, installed by `build_files/build.sh` because a bootc system cannot install system packages itself), `fuse-libs` so upstream-published `.AppImage` files still run on this image, `warp-optip` materials (the tool's scripts plus its third-party binaries, baked in at build time so `china-config warp-optip install` needs no downloads), and `china-config`, a small CLI that points Flathub at a Chinese mirror, installs the rime-ice dictionaries into your own `~/.config`, and exposes the warp-optip install/uninstall entry points. See 中文适配 below.
 
-The resulting image is published as `ghcr.io/zhchmmx/pixel-blue-china`.
+The resulting image is published as `ghcr.io/zhoneworks/pixel-blue-china`.
 
 # 中文适配 (Pixel Blue China)
 
-本镜像在 [pixel-blue](https://github.com/zhchmmx/pixel-blue)（GNOME / Fedora Silverblue 基座）之上只加两类东西：bootc 上用户自己装不出来的系统包（Rime 引擎、git、libfuse2）和烘进 `/usr` 的工具材料（warp-optip 脚本与预下载二进制），以及一个中文适配小工具 `china-config`。
+本镜像在 [pixel-blue](https://github.com/zhoneworks/pixel-blue)（GNOME / Fedora Silverblue 基座）之上只加两类东西：bootc 上用户自己装不出来的系统包（Rime 引擎、git、libfuse2）和烘进 `/usr` 的工具材料（warp-optip 脚本与预下载二进制），以及一个中文适配小工具 `china-config`。
 
 边界画在这里：**镜像管 `/usr`，你的状态归你。** 用户目录、输入源设置、装没装词库、装过哪些 flatpak 应用、用哪个镜像站，镜像一概不代做，也不设默认值 —— `china-config` 提供入口，动作由你在终端里点。
 
@@ -88,14 +88,14 @@ sudo china-config warp-optip uninstall    # 上游 uninstall.sh，可加 --purge
 
 | 分支 | 基础镜像 | 发布为 |
 | --- | --- | --- |
-| `main` | `ghcr.io/zhchmmx/pixel-blue:latest` | `ghcr.io/zhchmmx/pixel-blue-china:latest` |
-| `testing` | `ghcr.io/zhchmmx/pixel-blue:testing` | `ghcr.io/zhchmmx/pixel-blue-china:testing` |
+| `main` | `ghcr.io/zhoneworks/pixel-blue:latest` | `ghcr.io/zhoneworks/pixel-blue-china:latest` |
+| `testing` | `ghcr.io/zhoneworks/pixel-blue:testing` | `ghcr.io/zhoneworks/pixel-blue-china:testing` |
 
 `pixel-blue-china:testing` 就是「Pixel Blue 的测试版 + 本仓库的中文适配」，所以还没进上游 `latest` 的改动可以在中文环境里先试：
 
 ```bash
-sudo bootc switch ghcr.io/zhchmmx/pixel-blue-china:testing   # 试上游测试版
-sudo bootc switch ghcr.io/zhchmmx/pixel-blue-china:latest    # 切回稳定版
+sudo bootc switch ghcr.io/zhoneworks/pixel-blue-china:testing   # 试上游测试版
+sudo bootc switch ghcr.io/zhoneworks/pixel-blue-china:latest    # 切回稳定版
 ```
 
 触发条件是 `testing` 分支有推送，或者在 Actions 里选 `testing` 分支手动 Run workflow —— 上游自己的 testing 构建不会自动触发这里；想把上游新烘进去的内容拉进来，推一次 `testing` 或手动跑一次即可。两条通道互不覆盖：`latest` 只由 `main` 发布，`testing` 只由 `testing` 发布，PR 只构建、不推送也不签名；推到其他分支不会有事，因为 `channel.sh` 在 CI 里认不出分支就直接失败，误 dispatch 顶不掉 `latest`。
@@ -180,12 +180,12 @@ gh secret set SIGNING_SECRET < cosign.key
 
 ### Step 2b: Base Image
 
-This repository derives from `ghcr.io/zhchmmx/pixel-blue`, with the tag coming from the branch: `main` builds on `:latest` and the `testing` branch on `:testing`. The tag is resolved by `channel.sh` and passed to the `FROM` line of the `Containerfile` as the `BASE_TAG` build argument, so both branches carry identical files (see [Testing channel](#testing-channel-测试通道)). To derive from a different image instead, change that `FROM` line; any Universal Blue image or a Fedora/CentOS bootc image works, for example:
+This repository derives from `ghcr.io/zhoneworks/pixel-blue`, with the tag coming from the branch: `main` builds on `:latest` and the `testing` branch on `:testing`. The tag is resolved by `channel.sh` and passed to the `FROM` line of the `Containerfile` as the `BASE_TAG` build argument, so both branches carry identical files (see [Testing channel](#testing-channel-测试通道)). To derive from a different image instead, change that `FROM` line; any Universal Blue image or a Fedora/CentOS bootc image works, for example:
 
 <details>
     <summary>Base Images</summary>
 
-- Pixel Blue: `ghcr.io/zhchmmx/pixel-blue:latest`
+- Pixel Blue: `ghcr.io/zhoneworks/pixel-blue:latest`
 - Bazzite: `ghcr.io/ublue-os/bazzite:stable`
 - Aurora: `ghcr.io/ublue-os/aurora:stable`
 - Bluefin: `ghcr.io/ublue-os/bluefin:stable`
@@ -203,7 +203,7 @@ This will show you all the info you need to know about your current image. The i
 
 ### Step 2c: Names
 
-The names are already set in `image-template.env`: `IMAGE_NAME=pixel-blue-china` and `REPO_ORGANIZATION="zhchmmx"`.
+The names are already set in `image-template.env`: `IMAGE_NAME=pixel-blue-china` and `REPO_ORGANIZATION="zhoneworks"`.
 
 `IMAGE_NAME` must keep matching the GitHub repository name: `build.yml` pushes the image named in `image-template.env`, while `build-disk.yml` pulls `${{ github.event.repository.name }}`, so renaming one without the other breaks the disk build.
 
@@ -213,11 +213,11 @@ The same file also carries the OCI and ArtifactHub metadata (`IMAGE_DESC`, `IMAG
 
 From any Pixel Blue or other bootc system, run:
 ```bash
-sudo bootc switch ghcr.io/zhchmmx/pixel-blue-china:latest
+sudo bootc switch ghcr.io/zhoneworks/pixel-blue-china:latest
 ```
 To stay on a specific build instead of the moving tag, use its version tag (see [Version and Tags](#version-and-tags)):
 ```bash
-sudo bootc switch ghcr.io/zhchmmx/pixel-blue-china:20261101.42
+sudo bootc switch ghcr.io/zhoneworks/pixel-blue-china:"${VERSION:?Set VERSION to a published zhoneworks tag}"
 ```
 To try the upstream testing channel on top of the same Chinese adaptations, switch to `:testing` instead (see [Testing channel](#testing-channel-测试通道)).
 This should queue your image for the next reboot, which you can do immediately after the command finishes. See the following section for an explanation of the important parts of the template for customization.
@@ -290,7 +290,7 @@ Linting:
 These are all sourced from the `image-template.env` file, except `default_tag`, which is derived from the branch.
 
 - `image_name`: The name of the image (`pixel-blue-china`).
-- `repo_organization`: The GitHub user or organisation the image is published under (`zhchmmx`).
+- `repo_organization`: The GitHub user or organisation the image is published under (`zhoneworks`).
 - `default_tag`: The channel of the current branch (`latest` on `main`, `testing` on the `testing` branch), resolved from the branch by `channel.sh` rather than set in this file.
 - `bib_image`: The Bootc Image Builder (BIB) image (default: "quay.io/centos-bootc/bootc-image-builder:latest").
 - `image_desc`, `image_keywords`, `image_logo_url`: OCI and ArtifactHub metadata written as image labels.

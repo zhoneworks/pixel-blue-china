@@ -11,7 +11,7 @@ COPY build_files /
 COPY system_files /system_files
 
 # Base Image
-FROM ghcr.io/zhchmmx/pixel-blue:${BASE_TAG}
+FROM ghcr.io/zhoneworks/pixel-blue:${BASE_TAG}
 
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
