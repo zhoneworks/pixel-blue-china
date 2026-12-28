@@ -10,7 +10,7 @@
 # 的」而跳过真实扫描（/run/host/fonts 下看得见目录、看不见字体），于是中文
 # 应用里的汉字全是方框。~/.local/share/fonts 走的是另一条通道
 # （/run/host/user-fonts），不经过那个判断。现象、复现和上游跟踪见
-# https://github.com/zhchmmx/pixel-blue-china/issues/6 和
+# https://github.com/zhoneworks/pixel-blue-china/issues/6 和
 # https://github.com/flatpak/flatpak/issues/6738 。
 #
 # 复制而不是符号链接：沙盒里链到宿主机字体目录的目标不存在。
