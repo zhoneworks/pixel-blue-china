@@ -9,8 +9,8 @@
 # pick the base image. Every branch-dependent decision therefore comes from this
 # one answer, which is what lets the branches carry identical files:
 #
-#   main     -> latest    builds on ghcr.io/zhchmmx/pixel-blue:latest
-#   testing  -> testing   builds on ghcr.io/zhchmmx/pixel-blue:testing
+#   main     -> latest    builds on ghcr.io/zhoneworks/pixel-blue:latest
+#   testing  -> testing   builds on ghcr.io/zhoneworks/pixel-blue:testing
 #
 # CI reads the branch from the GitHub environment, because actions/checkout
 # leaves the checkout in detached HEAD state. A local checkout uses the branch
