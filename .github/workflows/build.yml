@@ -66,8 +66,9 @@ jobs:
 
           # Pull requests build to prove they still build, but never publish or
           # sign; everything else on a channel branch does.
+          # Never publish the destination configuration from the legacy repository.
           PUSH_IMAGE=false
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
+          if [ "$GITHUB_REPOSITORY" = "zhoneworks/pixel-blue-china" ] && [ "${{ github.event_name }}" != "pull_request" ]; then
             PUSH_IMAGE=true
           fi
           echo "PUSH_IMAGE=${PUSH_IMAGE}" >> $GITHUB_ENV
